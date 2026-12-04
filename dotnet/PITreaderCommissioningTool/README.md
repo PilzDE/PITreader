@@ -69,6 +69,7 @@ Options:
   --coding-oem <path to file>                             OEM coding identifier (first line) and optional comment (second line)
   --upload-certificate <path to file>                     Path to a TLS certificate file (PEM incl. key) to be uploaded to the device
   --regenerate-certificate                                If set, the certificate is regenerated after changing the IP address [default: False]
+  --opc-ua-server-certificate <path to file>              Path to an externally generated OPC UA server certificate file (PEM incl. private key) to be uploaded to the device. Requires --commissioning-user.
   --opc-ua-server-certificate-destination <path to file>  Path to which the OPC UA server certificate should be exported
   --config-backup-destination <path to file>              Path to which the backup of the device configuration should be exported
   -?, -h, --help                                          Show help and usage information

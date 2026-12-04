@@ -514,6 +514,20 @@ namespace Pilz.PITreader.Client
         }
 
         /// <summary>
+        /// Uploads an externally generated OPC UA Server certificate (PEM including private key) to the PITreader device.
+        /// </summary>
+        /// <remarks>
+        /// The device may reboot after the upload, if the OPC UA server was already active.
+        /// </remarks>
+        /// <param name="client">PITreader client instance.</param>
+        /// <param name="certificate">Stream with certificate data.</param>
+        /// <returns></returns>
+        public static Task<ApiResponse<GenericResponse>> UploadOpcUaServerCertificate(this PITreaderClient client, Stream certificate)
+        {
+            return client.PostFileAsync<GenericResponse>(FilesOpcuaServer, certificate, "opcuaserver.pem", "file", null, System.TimeSpan.FromSeconds(30));
+        }
+
+        /// <summary>
         /// Downloads the current configuration backup to provided io stream.
         /// </summary>
         /// <param name="client">PITreader client instance.</param>

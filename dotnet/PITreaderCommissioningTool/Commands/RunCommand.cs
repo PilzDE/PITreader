@@ -36,7 +36,7 @@ Exit codes:
 
             new ConfigurationFileTask(),
 
-            // all tasks manpulating the configuration file go here
+            // all tasks manipulating the configuration file go here
             new CommissioningUserTask(),
             new GenerateUserSecretsTask(),
             new OpcUaClientCertificateTask(),
@@ -44,8 +44,8 @@ Exit codes:
             new RestoreConfigurationTask(),
 
             new CodingTask(),
-            new TlsCertificateTask(),
             new OpcUaServerCertificateTask(),
+            new TlsCertificateTask(),
             new ConfigurationBackupTask(),
 
             new CommissioningUserCleanupTask()
@@ -87,7 +87,7 @@ Exit codes:
 
                 if (context.ExitCode == 1)
                 {
-                    // Skip further tasks, if fatal error occured
+                    // Skip further tasks, if fatal error occurred
                     return;
                 }
             }

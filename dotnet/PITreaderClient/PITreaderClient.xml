@@ -430,6 +430,17 @@
             <param name="stream">IO stream to receive the certificate data.</param>
             <returns></returns>
         </member>
+        <member name="M:Pilz.PITreader.Client.ApiEndpoints.UploadOpcUaServerCertificate(Pilz.PITreader.Client.PITreaderClient,System.IO.Stream)">
+            <summary>
+            Uploads an externally generated OPC UA Server certificate (PEM including private key) to the PITreader device.
+            </summary>
+            <remarks>
+            The device may reboot after the upload, if the OPC UA server was already active.
+            </remarks>
+            <param name="client">PITreader client instance.</param>
+            <param name="certificate">Stream with certificate data.</param>
+            <returns></returns>
+        </member>
         <member name="M:Pilz.PITreader.Client.ApiEndpoints.GetConfigurationBackup(Pilz.PITreader.Client.PITreaderClient,System.IO.Stream)">
             <summary>
             Downloads the current configuration backup to provided io stream.
