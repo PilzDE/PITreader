@@ -15,6 +15,7 @@
 using System.CommandLine;
 using Pilz.PITreader.Configuration.Model;
 using Pilz.PITreader.Configuration;
+using Pilz.PITreader.Client.Model;
 
 namespace Pilz.PITreader.CommissioningTool.Tasks
 {
