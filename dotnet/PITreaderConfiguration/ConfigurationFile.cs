@@ -58,7 +58,7 @@ namespace Pilz.PITreader.Configuration
             }
 
             // Read tar
-            var reader = ReaderFactory.Open(stream);
+            var reader = ReaderFactory.OpenReader(stream);
             while (reader.MoveToNextEntry())
             {
                 if (!reader.Entry.IsDirectory)
@@ -122,7 +122,7 @@ namespace Pilz.PITreader.Configuration
                 throw new ArgumentNullException(nameof(stream));
             }
 
-            using (var writer = WriterFactory.Open(
+            using (var writer = WriterFactory.OpenWriter(
                 stream, 
                 SharpCompress.Common.ArchiveType.Tar, 
                 new WriterOptions(SharpCompress.Common.CompressionType.None)))

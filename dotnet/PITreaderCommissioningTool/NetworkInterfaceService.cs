@@ -27,11 +27,48 @@ namespace Pilz.PITreader.CommissioningTool
             foreach (var nic in nics)
             {
                 var properties = nic.GetIPProperties();
-                if (properties.UnicastAddresses.Any(a => IPNetwork.Parse(a.Address, a.IPv4Mask).Contains(targetAddress)))
+                if (properties.UnicastAddresses.Any(a => IsInSameSubnet(a.Address, a.PrefixLength, targetAddress)))
                 {
                     yield return nic;
                 }
             }
+        }
+
+        /// <summary>
+        /// Checks if the target address is in the subnet defined by the interface address and prefix length.
+        /// </summary>
+        internal static bool IsInSameSubnet(IPAddress interfaceAddress, int prefixLength, IPAddress targetAddress)
+        {
+            if (interfaceAddress.AddressFamily != targetAddress.AddressFamily)
+            {
+                return false;
+            }
+
+            byte[] network = interfaceAddress.GetAddressBytes();
+            byte[] target = targetAddress.GetAddressBytes();
+
+            if (prefixLength < 0 || prefixLength > network.Length * 8)
+            {
+                return false;
+            }
+
+            int fullBytes = prefixLength / 8;
+            for (int i = 0; i < fullBytes; i++)
+            {
+                if (network[i] != target[i])
+                {
+                    return false;
+                }
+            }
+
+            int remainingBits = prefixLength % 8;
+            if (remainingBits == 0)
+            {
+                return true;
+            }
+
+            int mask = 0xFF << (8 - remainingBits) & 0xFF;
+            return (network[fullBytes] & mask) == (target[fullBytes] & mask);
         }
     }
 }

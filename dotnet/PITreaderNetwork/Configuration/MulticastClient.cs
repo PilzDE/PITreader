@@ -244,21 +244,24 @@ namespace Pilz.PITreader.Network.Configuration
     {
 #if NETSTANDARD2_0
         // see https://github.com/richardschneider/net-mdns/issues/22
-        public static unsafe void ReuseAddresss(Socket socket)
+
+        [DllImport("libc", SetLastError = true)]
+        private static extern int setsockopt(int sockfd, int level, int optname, ref int optval, uint optlen);
+
+        private const int SOL_SOCKET = 1;
+
+        private const int SO_REUSEADDR = 2;
+
+        public static void ReuseAddresss(Socket socket)
         {
             int setval = 1;
 
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             {
-                int rv = Tmds.Linux.LibC.setsockopt(
-                    socket.Handle.ToInt32(),
-                    Tmds.Linux.LibC.SOL_SOCKET,
-                    Tmds.Linux.LibC.SO_REUSEADDR,
-                    &setval, sizeof(int));
+                int rv = setsockopt(socket.Handle.ToInt32(), SOL_SOCKET, SO_REUSEADDR, ref setval, sizeof(int));
                 if (rv != 0)
                 {
-                    throw new Exception("Socet reuse addr failed.");
-                    //todo: throw new PlatformException();
+                    throw new SocketException(Marshal.GetLastWin32Error());
                 }
             }
         }

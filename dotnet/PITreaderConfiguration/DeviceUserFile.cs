@@ -88,7 +88,7 @@ namespace Pilz.PITreader.Configuration
 
             try
             {
-                using (var writer = new StreamWriter(stream, Encoding.UTF8, 1024, true))
+                using (var writer = new StreamWriter(stream, new UTF8Encoding(false), 1024, true))
                 {
                     using (var csv = new CsvWriter(writer, PITreaderCsvConfiguration.Configuration))
                     {
