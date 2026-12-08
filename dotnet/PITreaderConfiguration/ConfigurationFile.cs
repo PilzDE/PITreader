@@ -31,11 +31,16 @@ namespace Pilz.PITreader.Configuration
         {
         }
 
-        public void Read(Stream stream)
+        public void Read(Stream stream, bool replaceExisting = false)
         {
             if (stream is null)
             {
                 throw new ArgumentNullException(nameof(stream));
+            }
+
+            if (replaceExisting)
+            {
+                this.components.Clear();
             }
 
             IConfigurationComponent comp;
